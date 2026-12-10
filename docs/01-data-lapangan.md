@@ -143,7 +143,7 @@ Jalur A: narasumber (3 orang: N1, N2, N3)
 
 ### 5.2 Sumber dan izin
 
-Data dikumpulkan sendiri lewat wawancara tatap muka singkat dengan tiga orang di sebuah toko kosmetik dan skincare di pasar: pemilik (N1), karyawan jaga (N2), dan pelanggan (N3). Wawancara dilakukan pada rabu 11 desember. Ketiganya memberi izin lisan agar jawabannya dipakai untuk tugas ini tanpa nama, tanpa nomor kontak, dan tanpa foto.
+Data dikumpulkan sendiri lewat wawancara tatap muka singkat dengan tiga orang di sebuah toko kosmetik dan skincare di pasar: pemilik (N1), karyawan jaga (N2), dan pelanggan (N3). Wawancara dilakukan pada rabu 9 desember. Ketiganya memberi izin lisan agar jawabannya dipakai untuk tugas ini tanpa nama, tanpa nomor kontak, dan tanpa foto.
 
 ### 5.3A Narasumber (hapus bagian ini kalau memakai Jalur B)
 
