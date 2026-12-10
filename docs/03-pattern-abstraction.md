@@ -5,90 +5,26 @@
 > [!TIP]
 > **Pilar CT yang dilatih: Pattern Recognition dan Abstraction.** Pattern Recognition: menemukan apa yang berulang di data dan membuktikannya dengan hitungan. Abstraction: memutuskan data apa yang disimpan aplikasi, dan berani membuang sisanya dengan alasan.
 
-## 1. Yang harus ada 
+## 1. Yang harus ada
 
-### 5.1 Pola
+**5.1 Pola**
 
-| Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
-|---|---|---|---|---|
-| P1 | Pencatatan stok barang masih dilakukan secara manual menggunakan buku tulis, nota supplier, dan ingatan. Barang keluar juga belum langsung mengurangi stok setiap item. | 2 dari 3 narasumber menyebut pencatatan stok masih manual atau tertunda. | N1 no. 1, N2 no. 1 | Sistem perlu menyediakan data barang dan harga modal (FW1), serta pencatatan barang masuk dan keluar (FW2). |
-| P2 | Produk bibir serta mata dan alis lebih sulit diperiksa karena ukurannya kecil, memiliki banyak varian, dan mudah terselip atau berpindah tempat. | 2 dari 3 narasumber menyebut produk tersebut menjadi bagian yang paling bermasalah saat pemeriksaan stok. | N1 no. 4, N2 no. 3 | Sistem perlu menyimpan nama dan kategori setiap barang agar pemeriksaan stok dapat dilakukan berdasarkan produk (FW1, FW3). |
-| P3 | Ketidaksesuaian stok diketahui saat pemeriksaan internal maupun ketika pelanggan mencari barang atau varian yang ternyata sudah habis. | 3 dari 3 narasumber melaporkan kejadian terkait ketidaksesuaian stok atau ketersediaan barang. | N1 no. 3, N2 no. 2, N3 no. 2 | Sistem perlu membandingkan stok sistem dengan stok fisik dan menghitung selisih dalam unit serta rupiah (FW3, FW4). |
+- [ ] **Minimal 3 pola.**
+- [ ] Setiap pola punya **hitungan berbentuk "x dari y"** (misalnya "5 dari 20 tiket"), bukan kata "sering" atau "kebanyakan".
+- [ ] Setiap pola menyebut **kode bukti** dari `01` (N atau T).
+- [ ] Setiap pola punya **akibat untuk desain**: FW, atribut, atau aturan yang lahir dari pola itu.
 
-### 5.2 Model Data
+**5.2 Model data**
 
-**ERD (Entity Relationship Diagram):**
+- [ ] **Minimal 2 entitas**, masing-masing dengan **minimal 3 atribut**.
+- [ ] Setiap atribut punya **tipe** (teks, angka, tanggal, ya/tidak, daftar) dan **contoh nilai**.
+- [ ] Setiap entitas punya **1 atribut kunci** (nilai unik, ditandai `PK`).
+- [ ] Setiap atribut **dipakai** oleh minimal satu FW, Tantangan Bonus, atau pola. Atribut yang tidak dipakai siapa pun pindahkan ke 5.3.
+- [ ] Hubungan antarentitas ditulis, dengan `erDiagram` Mermaid atau satu kalimat.
 
-```mermaid
-erDiagram
-    BARANG ||--o{ MUTASI_STOK : memiliki
-    BARANG ||--o{ DETAIL_OPNAME : diperiksa
-    OPNAME ||--o{ DETAIL_OPNAME : mencatat
+**5.3 Yang sengaja diabaikan**
 
-    BARANG {
-        string kodeBarang PK
-        string namaBarang
-        string kategori
-        int hargaModal
-    }
-
-    MUTASI_STOK {
-        string kodeMutasi PK
-        string kodeBarang FK
-        string jenisMutasi
-        int jumlah
-    }
-
-    OPNAME {
-        string kodeOpname PK
-        date tanggalOpname
-    }
-
-    DETAIL_OPNAME {
-        string kodeDetail PK
-        string kodeOpname FK
-        string kodeBarang FK
-        int stokFisik
-        int stokSistem
-        int selisihUnit
-        int selisihRupiah
-    }
-```
-
-**Hubungan Antarentitas:**
-
-1. BARANG dengan MUTASI_STOK: satu barang dapat memiliki banyak catatan stok masuk dan keluar.
-2. BARANG dengan DETAIL_OPNAME: satu barang dapat diperiksa berkali-kali.
-3. OPNAME dengan DETAIL_OPNAME: satu kegiatan opname dapat mencatat banyak barang.
-
-**Daftar Atribut:**
-
-| Entitas | Atribut | Tipe | Contoh Nilai | Digunakan oleh |
-|---|---|---|---|---|
-| BARANG | kodeBarang (PK) | String | BRG001 | FW1 |
-| BARANG | namaBarang | String | Lipstik | FW1 |
-| BARANG | kategori | String | Kosmetik | FW1 |
-| BARANG | hargaModal | Integer | 25000 | FW1, FW4 |
-| MUTASI_STOK | kodeMutasi (PK) | String | M001 | FW2 |
-| MUTASI_STOK | kodeBarang (FK) | String | BRG001 | FW2 |
-| MUTASI_STOK | jenisMutasi | String | Masuk | FW2 |
-| MUTASI_STOK | jumlah | Integer | 10 | FW2 |
-| OPNAME | kodeOpname (PK) | String | OP001 | FW3 |
-| OPNAME | tanggalOpname | Date | 2026-08-05 | FW3 |
-| DETAIL_OPNAME | kodeOpname (FK) | String | OP001 | FW3 |
-| DETAIL_OPNAME | kodeBarang (FK) | String | BRG001 | FW3 |
-| DETAIL_OPNAME | stokFisik | Integer | 8 | FW3 |
-| DETAIL_OPNAME | stokSistem | Integer | 10 | FW4 |
-| DETAIL_OPNAME | selisihUnit | Integer | -2 | FW4 |
-| DETAIL_OPNAME | selisihRupiah | Integer | -50000 | FW4 |
-
-### **5.3 Yang sengaja diabaikan**
-
-| Hal | Alasan (tunjuk data, pola, atau FW) |
-|---|---|
-| Data pribadi pelanggan | Tidak dibutuhkan karena FW1 sampai FW4 berfokus pada pengelolaan barang, pencatatan mutasi stok, dan pemeriksaan stok. |
-| Sistem pembayaran dan transaksi kasir | Tidak menjadi fokus karena P1 menunjukkan masalah utama terdapat pada pencatatan stok yang masih manual dan tertunda. |
-| Promosi dan pemasaran produk | Tidak berhubungan langsung dengan kebutuhan sistem karena P2 dan P3 berfokus pada pemeriksaan barang serta ketidaksesuaian jumlah stok. |
+- [ ] **Minimal 3 hal**, masing-masing dengan **alasan** yang menunjuk ke data, pola, atau FW.
 
 ## 2. Cara mengerjakan
 
@@ -186,50 +122,92 @@ Isi tabel `JENIS_PEKERJAAN`: `BAT` ganti baterai 0, `TLI` ganti tali 0, `KCA` ga
 
 ## 5. Isianmu
 
-Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang diperiksa dosen. Jangan menghapus judul ini dan jangan menambah bagian baru sesudahnya.
-
 ### 5.1 Pola
 
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | `<isi>` | `<isi>` | `<isi: kode N atau T>` | `<isi: FW, atribut, atau aturan>` |
-| P2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| P3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| P1 | Pencatatan stok barang masih dilakukan secara manual menggunakan buku tulis, nota supplier, dan ingatan. Barang keluar juga belum langsung mengurangi stok setiap item. | 2 dari 3 narasumber menyebut pencatatan stok masih manual atau tertunda. | N1 no. 1, N2 no. 1 | Sistem perlu menyediakan data barang dan harga modal (FW1), serta pencatatan barang masuk dan keluar (FW2). |
+| P2 | Produk bibir serta mata dan alis lebih sulit diperiksa karena ukurannya kecil, memiliki banyak varian, dan mudah terselip atau berpindah tempat. | 2 dari 3 narasumber menyebut produk tersebut menjadi bagian yang paling bermasalah saat pemeriksaan stok. | N1 no. 4, N2 no. 3 | Sistem perlu menyimpan nama dan kategori setiap barang agar pemeriksaan stok dapat dilakukan berdasarkan produk (FW1, FW3). |
+| P3 | Ketidaksesuaian stok diketahui saat pemeriksaan internal maupun ketika pelanggan mencari barang atau varian yang ternyata sudah habis. | 3 dari 3 narasumber melaporkan kejadian terkait ketidaksesuaian stok atau ketersediaan barang. | N1 no. 3, N2 no. 2, N3 no. 2 | Sistem perlu membandingkan stok sistem dengan stok fisik dan menghitung selisih dalam unit serta rupiah (FW3, FW4). |
 
 ### 5.2 Model data
 
-Diagram (dianjurkan). Ganti nama entitas dan atribut:
+**ERD (Entity Relationship Diagram):**
 
 ```mermaid
 erDiagram
-    ENTITAS_A ||--o{ ENTITAS_B : "isi hubungan"
-    ENTITAS_A {
-        string kodeA PK
-        string atribut2
-        int atribut3
+    BARANG ||--o{ MUTASI_STOK : memiliki
+    BARANG ||--o{ DETAIL_OPNAME : diperiksa
+    OPNAME ||--o{ DETAIL_OPNAME : mencatat
+
+    BARANG {
+        string kodeBarang PK
+        string namaBarang
+        string kategori
+        int hargaModal
     }
-    ENTITAS_B {
-        string kodeB PK
-        string kodeA
-        date atribut3
+
+    MUTASI_STOK {
+        string kodeMutasi PK
+        string kodeBarang FK
+        string jenisMutasi
+        int jumlah
+    }
+
+    OPNAME {
+        string kodeOpname PK
+        date tanggalOpname
+    }
+
+    DETAIL_OPNAME {
+        string kodeDetail PK
+        string kodeOpname FK
+        string kodeBarang FK
+        int stokFisik
+        int stokSistem
+        int selisihUnit
+        int selisihRupiah
     }
 ```
 
-Hubungan antarentitas (satu kalimat): `<isi>`
+**Hubungan antarentitas:**
 
-| Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
+1. BARANG dengan MUTASI_STOK: satu barang dapat memiliki banyak catatan stok masuk dan keluar.
+2. BARANG dengan DETAIL_OPNAME: satu barang dapat diperiksa berkali-kali.
+3. OPNAME dengan DETAIL_OPNAME: satu kegiatan opname dapat mencatat banyak barang.
+
+**Daftar Atribut:**
+
+| Entitas | Atribut | Tipe | Contoh Nilai | Dipakai oleh |
 |---|---|---|---|---|
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi: FW, Bonus, atau pola>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| BARANG | kodeBarang (PK) | String | BRG001 | FW1 |
+| BARANG | namaBarang | String | Lipstik | FW1 |
+| BARANG | kategori | String | Kosmetik | FW1, FW3 |
+| BARANG | hargaModal | Integer | 25000 | FW1, FW4 |
+| MUTASI_STOK | kodeMutasi (PK) | String | M001 | FW2 |
+| MUTASI_STOK | kodeBarang (FK) | String | BRG001 | FW2 |
+| MUTASI_STOK | jenisMutasi | String | Masuk | FW2 |
+| MUTASI_STOK | jumlah | Integer | 10 | FW2 |
+| OPNAME | kodeOpname (PK) | String | OP001 | FW3 |
+| OPNAME | tanggalOpname | Date | 2026-08-05 | FW3 |
+| DETAIL_OPNAME | kodeDetail (PK) | String | D001 | FW3, FW4 |
+| DETAIL_OPNAME | kodeOpname (FK) | String | OP001 | FW3 |
+| DETAIL_OPNAME | kodeBarang (FK) | String | BRG001 | FW3 |
+| DETAIL_OPNAME | stokFisik | Integer | 8 | FW3 |
+| DETAIL_OPNAME | stokSistem | Integer | 10 | FW4 |
+| DETAIL_OPNAME | selisihUnit | Integer | -2 | FW4 |
+| DETAIL_OPNAME | selisihRupiah | Integer | -50000 | FW4 |
+
+**Rumus perhitungan:**
+
+- Stok sistem = stok awal + barang masuk - barang keluar.
+- Selisih unit = stok fisik - stok sistem.
+- Selisih rupiah = selisih unit × harga modal.
 
 ### 5.3 Yang sengaja diabaikan
 
 | Hal | Alasan (tunjuk data, pola, atau FW) |
 |---|---|
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
+| Data pribadi pelanggan | Tidak dibutuhkan karena FW1 sampai FW4 berfokus pada pengelolaan barang, pencatatan mutasi stok, dan pemeriksaan stok. |
+| Sistem pembayaran dan transaksi kasir | Tidak menjadi fokus karena P1 menunjukkan masalah utama terdapat pada pencatatan stok yang masih manual dan tertunda. |
+| Promosi dan pemasaran produk | Tidak berhubungan langsung dengan kebutuhan sistem karena P2 dan P3 berfokus pada pemeriksaan barang serta ketidaksesuaian jumlah stok. |
