@@ -11,13 +11,13 @@
 
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | Pencatatan stok masih dilakukan secara manual dan belum langsung memperbarui jumlah barang ketika terjadi transaksi keluar. | 2 dari 3 narasumber menyebut pencatatan belum terpusat atau tertunda. | N1 no. 1, N2 no. 1 | Sistem perlu menyimpan data barang dan harga modal (FW1), serta mencatat barang masuk dan keluar per item (FW2). |
-| P2 | Produk bibir serta mata dan alis lebih sulit diperiksa karena ukurannya kecil, mudah terselip, dan memiliki banyak varian. | 2 dari 3 narasumber menyebut kelompok produk tersebut sebagai bagian yang paling bermasalah saat pemeriksaan stok. | N1 no. 4, N2 no. 3 | Data barang perlu memiliki nama dan kategori produk. Pemeriksaan fisik dilakukan per barang (FW3). |
-| P3 | Ketidaksesuaian jumlah stok ditemukan dalam pencatatan internal maupun saat pelanggan mencari barang yang dianggap masih tersedia. | 3 dari 3 narasumber melaporkan kejadian terkait ketidaksesuaian stok atau ketersediaan barang. | N1 no. 3, N2 no. 2, N3 no. 2 | Sistem perlu membandingkan stok tercatat dengan hasil hitung fisik dan menampilkan selisih dalam unit serta rupiah (FW3, FW4). |
+| P1 | Pencatatan stok barang masih dilakukan secara manual menggunakan buku tulis, nota supplier, dan ingatan. Barang keluar juga belum langsung mengurangi stok setiap item. | 2 dari 3 narasumber menyebut pencatatan stok masih manual atau tertunda. | N1 no. 1, N2 no. 1 | Sistem perlu menyediakan data barang dan harga modal (FW1), serta pencatatan barang masuk dan keluar (FW2). |
+| P2 | Produk bibir serta mata dan alis lebih sulit diperiksa karena ukurannya kecil, memiliki banyak varian, dan mudah terselip atau berpindah tempat. | 2 dari 3 narasumber menyebut produk tersebut menjadi bagian yang paling bermasalah saat pemeriksaan stok. | N1 no. 4, N2 no. 3 | Sistem perlu menyimpan nama dan kategori setiap barang agar pemeriksaan stok dapat dilakukan berdasarkan produk (FW1, FW3). |
+| P3 | Ketidaksesuaian stok diketahui saat pemeriksaan internal maupun ketika pelanggan mencari barang atau varian yang ternyata sudah habis. | 3 dari 3 narasumber melaporkan kejadian terkait ketidaksesuaian stok atau ketersediaan barang. | N1 no. 3, N2 no. 2, N3 no. 2 | Sistem perlu membandingkan stok sistem dengan stok fisik dan menghitung selisih dalam unit serta rupiah (FW3, FW4). |
 
-### 5.2 Model data
+### 5.2 Model Data
 
-Diagram ERD:
+**ERD (Entity Relationship Diagram):**
 
 ```mermaid
 erDiagram
@@ -34,22 +34,20 @@ erDiagram
 
     MUTASI_STOK {
         string kodeMutasi PK
-        string kodeBarang
+        string kodeBarang FK
         string jenisMutasi
         int jumlah
-        date tanggal
     }
 
     OPNAME {
         string kodeOpname PK
         date tanggalOpname
-        string petugas
     }
 
     DETAIL_OPNAME {
         string kodeDetail PK
-        string kodeOpname
-        string kodeBarang
+        string kodeOpname FK
+        string kodeBarang FK
         int stokFisik
         int stokSistem
         int selisihUnit
@@ -57,33 +55,34 @@ erDiagram
     }
 ```
 
-**Hubungan antarentitas:**
+**Hubungan Antarentitas:**
 
-Satu barang dapat memiliki banyak catatan mutasi stok dan detail opname. Satu kegiatan opname dapat mencatat banyak barang melalui detail opname.
+1. BARANG dengan MUTASI_STOK: satu barang dapat memiliki banyak catatan stok masuk dan keluar.
+2. BARANG dengan DETAIL_OPNAME: satu barang dapat diperiksa berkali-kali.
+3. OPNAME dengan DETAIL_OPNAME: satu kegiatan opname dapat mencatat banyak barang.
 
-| Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
+**Daftar Atribut:**
+
+| Entitas | Atribut | Tipe | Contoh Nilai | Digunakan oleh |
 |---|---|---|---|---|
-| BARANG | kodeBarang (PK) | Teks | BRG001 | FW1, FW2, FW3 |
-| BARANG | namaBarang | Teks | Lipstik | FW1 |
-| BARANG | kategori | Teks | Kosmetik | P2 |
-| BARANG | hargaModal | Angka | 25000 | FW4 |
-| MUTASI_STOK | kodeMutasi (PK) | Teks | M001 | FW2 |
-| MUTASI_STOK | kodeBarang | Teks | BRG001 | FW2 |
-| MUTASI_STOK | jenisMutasi | Teks | Masuk | FW2 |
-| MUTASI_STOK | jumlah | Angka | 10 | FW2 |
-| MUTASI_STOK | tanggal | Tanggal | 2026-08-01 | FW2 |
-| OPNAME | kodeOpname (PK) | Teks | OP001 | FW3 |
-| OPNAME | tanggalOpname | Tanggal | 2026-08-05 | FW3 |
-| OPNAME | petugas | Teks | Andi | FW3 |
-| DETAIL_OPNAME | kodeDetail (PK) | Teks | D001 | FW3 |
-| DETAIL_OPNAME | kodeOpname | Teks | OP001 | FW3 |
-| DETAIL_OPNAME | kodeBarang | Teks | BRG001 | FW3, FW4 |
-| DETAIL_OPNAME | stokFisik | Angka | 8 | FW3 |
-| DETAIL_OPNAME | stokSistem | Angka | 10 | FW3, FW4 |
-| DETAIL_OPNAME | selisihUnit | Angka | -2 | FW4 |
-| DETAIL_OPNAME | selisihRupiah | Angka | 50000 | FW4 |.
+| BARANG | kodeBarang (PK) | String | BRG001 | FW1 |
+| BARANG | namaBarang | String | Lipstik | FW1 |
+| BARANG | kategori | String | Kosmetik | FW1 |
+| BARANG | hargaModal | Integer | 25000 | FW1, FW4 |
+| MUTASI_STOK | kodeMutasi (PK) | String | M001 | FW2 |
+| MUTASI_STOK | kodeBarang (FK) | String | BRG001 | FW2 |
+| MUTASI_STOK | jenisMutasi | String | Masuk | FW2 |
+| MUTASI_STOK | jumlah | Integer | 10 | FW2 |
+| OPNAME | kodeOpname (PK) | String | OP001 | FW3 |
+| OPNAME | tanggalOpname | Date | 2026-08-05 | FW3 |
+| DETAIL_OPNAME | kodeOpname (FK) | String | OP001 | FW3 |
+| DETAIL_OPNAME | kodeBarang (FK) | String | BRG001 | FW3 |
+| DETAIL_OPNAME | stokFisik | Integer | 8 | FW3 |
+| DETAIL_OPNAME | stokSistem | Integer | 10 | FW4 |
+| DETAIL_OPNAME | selisihUnit | Integer | -2 | FW4 |
+| DETAIL_OPNAME | selisihRupiah | Integer | -50000 | FW4 |
 
-**5.3 Yang sengaja diabaikan**
+### **5.3 Yang sengaja diabaikan**
 
 | Hal | Alasan (tunjuk data, pola, atau FW) |
 |---|---|
