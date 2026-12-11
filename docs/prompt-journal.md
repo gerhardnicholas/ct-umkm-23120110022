@@ -142,34 +142,73 @@ Output: `semua uji lulus`. Keempat uji mewakili hapus di tengah, hapus tiket ter
 
 Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang diperiksa dosen. Jangan menghapus judul ini dan jangan menambah bagian baru sesudahnya.
 
-### Rekap
+## Rekap Jurnal
 
-| Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
-|---|---|---|---|
-| PTS | `<isi>` | `<isi: misalnya J02, J03, J05>` | `<isi: anjuran 3 pilar atau lebih>` |
-| PAS | `<isi>` | `<isi>` | `<isi>` |
+| Keterangan | Jumlah |
+|---|---:|
+| Total entri jurnal | 5 |
+| Kesalahan AI yang ditemukan | 3 kandidat |
+| Kesalahan AI yang sudah dikoreksi dan dibuktikan | Perlu verifikasi |
 
-### Fase PTS
+---
 
-Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan seterusnya) dan lanjutkan nomornya di fase PAS.
+## J01 — Memeriksa Kelengkapan Bagian 5.2 dan 5.3
 
-#### J01 · `<isi: judul singkat>`
+- **Tanggal:** 10 Desember 2026
+- **Tujuan:** Memastikan bagian Model Data (5.2) dan Yang Sengaja Diabaikan (5.3) sesuai panduan tugas.
+- **Prompt:** "ini model data yang di mana si" dan "gini bukann"
+- **Ringkasan jawaban AI:** AI membantu menjelaskan bentuk model data dan memberikan contoh isi bagian 5.2 dan 5.3.
+- **Penilaian saya:** Kurang tepat. AI menyatakan bagian sudah selesai, tetapi setelah diperiksa di GitHub ternyata masih terdapat tulisan template `<isi>`.
+- **Koreksi & alasan:** Saya memeriksa kembali file `docs/03-pattern-abstraction.md` dan memastikan jawaban menggantikan template pada bagian 5.2 dan 5.3. Bukti pemeriksaan berupa tampilan file di GitHub.
+- **Pilar CT:** Evaluation.
 
-**Tanggal:** `<isi>`, minggu `<isi: misalnya PTS−4>`
+---
 
-**Tujuan:** `<isi: apa yang ingin kamu dapatkan dan untuk file mana>`
+## J02 — Memperbaiki Format Bagian 5.3
 
-**Prompt:**
+- **Tanggal:** 10 Desember 2026
+- **Tujuan:** Membuat bagian Yang Sengaja Diabaikan (5.3) sesuai format panduan.
+- **Prompt:** "5.3"
+- **Ringkasan jawaban AI:** AI memberikan contoh isi 5.3 dalam bentuk daftar checklist.
+- **Penilaian saya:** Kurang tepat. Panduan tugas meminta bagian 5.3 disajikan dalam bentuk tabel dengan kolom Hal dan Alasan.
+- **Koreksi & alasan:** Saya mengubah format jawaban menjadi tabel sesuai panduan tugas dan menggunakan alasan yang berkaitan dengan fokus sistem inventaris. Bukti koreksi terdapat pada bagian 5.3 di `docs/03-pattern-abstraction.md`.
+- **Pilar CT:** Evaluation.
 
-> (tool AI: `<isi>`) `<isi: salin persis>`
+---
 
-**Ringkasan jawaban AI:** `<isi: maksimal 5 kalimat>`
+## J03 — Memeriksa Struktur Bagian Pattern & Abstraction
 
-**Penilaian saya:** `<isi: benar / salah / kurang>`
+- **Tanggal:** 10 Desember 2026
+- **Tujuan:** Memastikan isi dokumen mengikuti struktur yang ditentukan dosen.
+- **Prompt:** "kaga ada 5.4"
+- **Ringkasan jawaban AI:** AI sempat menyarankan adanya bagian 5.4.
+- **Penilaian saya:** Salah. Panduan tugas hanya mencantumkan bagian 5.1, 5.2, dan 5.3.
+- **Koreksi & alasan:** Saya memeriksa kembali panduan tugas dan tidak menggunakan arahan bagian 5.4 karena bagian tersebut tidak diminta. Bukti koreksi berdasarkan struktur panduan tugas.
+- **Pilar CT:** Evaluation.
 
-**Koreksi & alasan:** `<isi: jawaban yang benar, bukti pemeriksaan, dan file atau commit tempat koreksi dipakai>`
+---
 
-**Pilar CT:** `<isi: Decomposition / Pattern Recognition / Abstraction / Algorithm Design / Evaluation>`
+## J04 — Memeriksa Model Data
+
+- **Tanggal:** 10 Desember 2026
+- **Tujuan:** Memastikan model data memiliki entitas, atribut, tipe data, dan contoh nilai.
+- **Prompt:** "5.2 coding nyaa"
+- **Ringkasan jawaban AI:** AI memberikan contoh model data untuk sistem inventaris toko kosmetik dan skincare.
+- **Penilaian saya:** Perlu diperiksa kembali karena model data harus sesuai dengan kebutuhan sistem dan panduan tugas.
+- **Koreksi & alasan:** Saya mencocokkan entitas dan atribut dengan kebutuhan pencatatan barang, mutasi stok, dan stok opname. Bukti pemeriksaan terdapat pada bagian 5.2 di `docs/03-pattern-abstraction.md`.
+- **Pilar CT:** Evaluation.
+
+---
+
+## J05 — Memeriksa Hubungan Antarentitas
+
+- **Tanggal:** 10 Desember 2026
+- **Tujuan:** Memastikan hubungan antarentitas dalam model data sudah sesuai.
+- **Prompt:** "gini bukann"
+- **Ringkasan jawaban AI:** AI menjelaskan hubungan antara entitas BARANG, MUTASI_STOK, OPNAME, dan DETAIL_OPNAME.
+- **Penilaian saya:** Perlu diperiksa kembali agar hubungan antarentitas tidak bertentangan dengan kebutuhan sistem.
+- **Koreksi & alasan:** Saya memeriksa hubungan setiap entitas dan memastikan satu barang dapat memiliki banyak mutasi stok serta detail opname, sedangkan satu opname dapat memiliki banyak detail opname. Bukti pemeriksaan terdapat pada diagram model data di `docs/03-pattern-abstraction.md`.
+- **Pilar CT:** Evaluation.
 
 ### Fase PAS
 

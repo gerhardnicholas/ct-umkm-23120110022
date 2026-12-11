@@ -24,7 +24,7 @@ Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendir
 | Nomor kasus | 89 |
 | Jenis UMKM | Toko kosmetik dan skincare |
 | Kelompok kasus | Stok & inventori |
-| Masalah utama (bank kasus) | Barang kecil bernilai tinggi sering selisih saat dihitung, pemilik tidak tahu barang mana yang hilang dan berapa rupiah |
+| Masalah utama (bank kasus) | Pemilik toko rugi setiap kali stok opname karena jumlah barang di rak tidak sama dengan catatan, dan ia tidak bisa menelusuri barang apa yang hilang serta berapa rupiah kerugiannya. |
 | Masalah utama (kalimatku) | Pemilik toko rugi saat stok opname karena barang kecil yang mahal sering selisih, dan ia tidak tahu barang apa yang hilang serta berapa rupiahnya. |
 | Tantangan Bonus | Saran jadwal opname per barang dari seberapa sering barang itu selisih |
 
@@ -203,12 +203,12 @@ Semua angka adalah **batas bawah** ("minimal"), kecuali durasi video dan ukuran 
 
 | | |
 |---|---|
-| Tool AI yang saya pakai | `<isi: nama tool>` |
-| Saya pakai untuk | `<isi: misalnya menyusun pertanyaan wawancara, mengecek pseudocode, menulis kode awal FW2>` |
-| Tidak saya pakai untuk | `<isi: misalnya mengarang jawaban narasumber atau data transaksi>` |
-| Jumlah entri journal / kesalahan AI ditemukan | `<isi: misalnya 6 entri / 3 kesalahan>` |
+| Tool AI yang saya pakai | Claude |
+| Saya pakai untuk | Mengecek isian dan format dokumen, menyusun draf pohon masalah, pola, dan model data, serta memeriksa pseudocode |
+| Tidak saya pakai untuk | Mengarang jawaban narasumber atau data wawancara |
+| Jumlah entri journal / kesalahan AI ditemukan | 5 entri / 3 kesalahan |
 
-Pernyataan: `<isi: satu atau dua kalimatmu sendiri bahwa kamu memahami isi repo ini dan bisa menjelaskannya tanpa AI>`
+Pernyataan: Saya memahami isi repo ini dan bisa menjelaskan setiap bagiannya tanpa bantuan AI.`
 
 ## 12. Privasi
 
