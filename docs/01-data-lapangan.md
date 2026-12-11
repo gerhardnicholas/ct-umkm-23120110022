@@ -164,7 +164,7 @@ Data dikumpulkan sendiri lewat wawancara tatap muka singkat dengan tiga orang di
 | 4 | Barang apa yang paling sering selisih dan apa penyebabnya? | Produk bibir serta mata & alis. Ukurannya kecil, terselip di display, sering dites pembeli, dan kadang tidak sempat tercatat saat ramai. |
 | 5 | Bagaimana harga modal dicatat dan apakah pernah berubah? | Di buku nota atau foto nota. Berubah tiap pembelian karena harga distributor, ongkir, atau promo dan bonus dari supplier. |
 
-Kutipan langsung: "ISI-KUTIPAN-ASLI-N1"
+Kutipan langsung: "kalimat asli narasumber"
 
 #### N2
 
@@ -202,7 +202,7 @@ Kutipan langsung: "kalau di jam ramai pasar, seringnya langsung layani pembeli d
 | 4 | Pernahkah harga di kasir berbeda dari perkiraan? | Jarang berbeda jauh, selisih sedikit saat harga grosir atau eceran berubah. |
 | 5 | Bagaimana penanganan barang yang mendekati kedaluwarsa di toko? | Tanggal kedaluwarsa di kemasan terlihat jelas, barang yang mendekati kedaluwarsa atau kemasannya kurang bagus dipisahkan. |
 
-Kutipan langsung: "ISI-KUTIPAN-ASLI-N3"
+Kutipan langsung : "kalimat asli narasumber"
 
 ### 5.4 Temuan awal
 
