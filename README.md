@@ -24,8 +24,8 @@ Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendir
 | Nomor kasus | 89 |
 | Jenis UMKM | Toko kosmetik dan skincare |
 | Kelompok kasus | Stok & inventori |
-| Masalah utama (bank kasus) | Pemilik toko rugi setiap kali stok opname karena jumlah barang di rak tidak sama dengan catatan, dan ia tidak bisa menelusuri barang apa yang hilang serta berapa rupiah kerugiannya. |
-| Masalah utama (kalimatku) | Pemilik toko rugi saat stok opname karena barang kecil yang mahal sering selisih, dan ia tidak tahu barang apa yang hilang serta berapa rupiahnya. |
+| Masalah utama (bank kasus) | Barang kecil bernilai tinggi sering selisih saat dihitung, pemilik tidak tahu barang mana yang hilang dan berapa rupiah |
+| Masalah utama (kalimatku) | Pemilik toko rugi setiap kali stok opname karena jumlah barang di rak tidak sama dengan catatan, dan ia tidak bisa menelusuri barang apa yang hilang serta berapa rupiah kerugiannya |
 | Tantangan Bonus | Saran jadwal opname per barang dari seberapa sering barang itu selisih |
 
 ## 3. Data lapangan: rencana dan realisasi
