@@ -142,73 +142,63 @@ Output: `semua uji lulus`. Keempat uji mewakili hapus di tengah, hapus tiket ter
 
 Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang diperiksa dosen. Jangan menghapus judul ini dan jangan menambah bagian baru sesudahnya.
 
-## Rekap Jurnal
+### Rekap Jurnal
 
 | Keterangan | Jumlah |
 |---|---:|
 | Total entri jurnal | 5 |
-| Kesalahan AI yang ditemukan | 3 kandidat |
-| Kesalahan AI yang sudah dikoreksi dan dibuktikan | Perlu verifikasi |
+| Kesalahan AI yang ditemukan | 3 |
+| Kesalahan AI yang dikoreksi dan dibuktikan | 3 |
 
----
-
-## J01 — Memeriksa Kelengkapan Bagian 5.2 dan 5.3
+### J01: Kelengkapan bagian 5.2 dan 5.3
 
 - **Tanggal:** 10 Desember 2026
-- **Tujuan:** Memastikan bagian Model Data (5.2) dan Yang Sengaja Diabaikan (5.3) sesuai panduan tugas.
-- **Prompt:** "ini model data yang di mana si" dan "gini bukann"
-- **Ringkasan jawaban AI:** AI membantu menjelaskan bentuk model data dan memberikan contoh isi bagian 5.2 dan 5.3.
-- **Penilaian saya:** Kurang tepat. AI menyatakan bagian sudah selesai, tetapi setelah diperiksa di GitHub ternyata masih terdapat tulisan template `<isi>`.
-- **Koreksi & alasan:** Saya memeriksa kembali file `docs/03-pattern-abstraction.md` dan memastikan jawaban menggantikan template pada bagian 5.2 dan 5.3. Bukti pemeriksaan berupa tampilan file di GitHub.
-- **Pilar CT:** Evaluation.
+- **Tujuan:** Memastikan bagian 5.2 dan 5.3 sesuai panduan.
+- **Prompt:** (tool AI: Claude) "ini model data yang di mana si" dan "gini bukann"
+- **Ringkasan jawaban AI:** AI menjelaskan model data, memberi contoh isi 5.2 dan 5.3, lalu menyatakan sudah selesai.
+- **Penilaian saya:** salah
+- **Koreksi & alasan:** Masih ada teks <isi>, jadi yang benar belum selesai. Saya ganti dengan isian saya. Bukti: History file docs/03-pattern-abstraction.md. Hasil koreksi ada di bagian 5.2 dan 5.3.
+- **Pilar CT:** Evaluation
 
----
-
-## J02 — Memperbaiki Format Bagian 5.3
+### J02: Format bagian 5.3
 
 - **Tanggal:** 10 Desember 2026
-- **Tujuan:** Membuat bagian Yang Sengaja Diabaikan (5.3) sesuai format panduan.
-- **Prompt:** "5.3"
-- **Ringkasan jawaban AI:** AI memberikan contoh isi 5.3 dalam bentuk daftar checklist.
-- **Penilaian saya:** Kurang tepat. Panduan tugas meminta bagian 5.3 disajikan dalam bentuk tabel dengan kolom Hal dan Alasan.
-- **Koreksi & alasan:** Saya mengubah format jawaban menjadi tabel sesuai panduan tugas dan menggunakan alasan yang berkaitan dengan fokus sistem inventaris. Bukti koreksi terdapat pada bagian 5.3 di `docs/03-pattern-abstraction.md`.
-- **Pilar CT:** Evaluation.
+- **Tujuan:** Membuat bagian 5.3 sesuai format panduan.
+- **Prompt:** (tool AI: Claude) "5.3"
+- **Ringkasan jawaban AI:** AI memberi contoh 5.3 berbentuk checklist.
+- **Penilaian saya:** kurang
+- **Koreksi & alasan:** Yang benar berbentuk tabel Hal dan Alasan. Bukti: contoh di bagian 3 docs/03-pattern-abstraction.md. Hasil koreksi ada di bagian 5.3.
+- **Pilar CT:** Abstraction
 
----
-
-## J03 — Memeriksa Struktur Bagian Pattern & Abstraction
+### J03: Struktur Pattern & Abstraction
 
 - **Tanggal:** 10 Desember 2026
-- **Tujuan:** Memastikan isi dokumen mengikuti struktur yang ditentukan dosen.
-- **Prompt:** "kaga ada 5.4"
-- **Ringkasan jawaban AI:** AI sempat menyarankan adanya bagian 5.4.
-- **Penilaian saya:** Salah. Panduan tugas hanya mencantumkan bagian 5.1, 5.2, dan 5.3.
-- **Koreksi & alasan:** Saya memeriksa kembali panduan tugas dan tidak menggunakan arahan bagian 5.4 karena bagian tersebut tidak diminta. Bukti koreksi berdasarkan struktur panduan tugas.
-- **Pilar CT:** Evaluation.
+- **Tujuan:** Memastikan struktur sesuai dokumen dosen.
+- **Prompt:** (tool AI: Claude) "kaga ada 5.4"
+- **Ringkasan jawaban AI:** AI sempat menyarankan ada bagian 5.4.
+- **Penilaian saya:** salah
+- **Koreksi & alasan:** Yang benar hanya 5.1, 5.2, dan 5.3. Bukti: bagian 1 "Yang harus ada" di docs/03-pattern-abstraction.md. File saya tidak memakai 5.4.
+- **Pilar CT:** Evaluation
 
----
-
-## J04 — Memeriksa Model Data
+### J04: Model data
 
 - **Tanggal:** 10 Desember 2026
-- **Tujuan:** Memastikan model data memiliki entitas, atribut, tipe data, dan contoh nilai.
-- **Prompt:** "5.2 coding nyaa"
-- **Ringkasan jawaban AI:** AI memberikan contoh model data untuk sistem inventaris toko kosmetik dan skincare.
-- **Penilaian saya:** Perlu diperiksa kembali karena model data harus sesuai dengan kebutuhan sistem dan panduan tugas.
-- **Koreksi & alasan:** Saya mencocokkan entitas dan atribut dengan kebutuhan pencatatan barang, mutasi stok, dan stok opname. Bukti pemeriksaan terdapat pada bagian 5.2 di `docs/03-pattern-abstraction.md`.
-- **Pilar CT:** Evaluation.
+- **Tujuan:** Memastikan entitas, atribut, tipe, dan contoh nilai ada.
+- **Prompt:** (tool AI: Claude) "5.2 coding nyaa"
+- **Ringkasan jawaban AI:** AI memberi contoh model data inventaris toko kosmetik.
+- **Penilaian saya:** benar
+- **Koreksi & alasan:** Tidak perlu koreksi. Saya cocokkan dengan wawancara: pencatatan barang keluar (N1 no. 1) dan selisih unit serta rupiah (N1 no. 3). Hasilnya di bagian 5.2.
+- **Pilar CT:** Abstraction
 
----
-
-## J05 — Memeriksa Hubungan Antarentitas
+### J05: Hubungan antarentitas
 
 - **Tanggal:** 10 Desember 2026
-- **Tujuan:** Memastikan hubungan antarentitas dalam model data sudah sesuai.
-- **Prompt:** "gini bukann"
-- **Ringkasan jawaban AI:** AI menjelaskan hubungan antara entitas BARANG, MUTASI_STOK, OPNAME, dan DETAIL_OPNAME.
-- **Penilaian saya:** Perlu diperiksa kembali agar hubungan antarentitas tidak bertentangan dengan kebutuhan sistem.
-- **Koreksi & alasan:** Saya memeriksa hubungan setiap entitas dan memastikan satu barang dapat memiliki banyak mutasi stok serta detail opname, sedangkan satu opname dapat memiliki banyak detail opname. Bukti pemeriksaan terdapat pada diagram model data di `docs/03-pattern-abstraction.md`.
-- **Pilar CT:** Evaluation.
+- **Tujuan:** Memastikan hubungan antarentitas sesuai.
+- **Prompt:** (tool AI: Claude) "gini bukann"
+- **Ringkasan jawaban AI:** AI menjelaskan hubungan BARANG, MUTASI_STOK, OPNAME, dan DETAIL_OPNAME.
+- **Penilaian saya:** benar
+- **Koreksi & alasan:** Tidak perlu koreksi. Opname dilakukan berkala (N1 no. 2), jadi satu barang bisa diperiksa berkali-kali. Hasilnya di diagram bagian 5.2.
+- **Pilar CT:** Abstraction
 
 ### Fase PAS
 
