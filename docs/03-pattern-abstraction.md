@@ -194,13 +194,13 @@ erDiagram
 | DETAIL_OPNAME | kodeOpname (FK) | String | OP001 | FW3 |
 | DETAIL_OPNAME | kodeBarang (FK) | String | BRG001 | FW3 |
 | DETAIL_OPNAME | stokFisik | Integer | 8 | FW3 |
-| DETAIL_OPNAME | stokSistem | Integer | 10 | FW4 |
+| DETAIL_OPNAME | stokSistem | Integer | 10 | FW3, FW4 |
 | DETAIL_OPNAME | selisihUnit | Integer | -2 | FW4 |
 | DETAIL_OPNAME | selisihRupiah | Integer | -50000 | FW4 |
 
 **Rumus perhitungan:**
 
-- Stok sistem = stok awal + barang masuk - barang keluar.
+- Stok sistem = total barang masuk - total barang keluar (stok awal dicatat sebagai mutasi Masuk pertama).
 - Selisih unit = stok fisik - stok sistem.
 - Selisih rupiah = selisih unit × harga modal.
 
