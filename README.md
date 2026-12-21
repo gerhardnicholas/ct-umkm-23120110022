@@ -44,7 +44,7 @@ Jalur yang saya pilih: narasumber
 
 | | |
 |---|---|
-| Aplikasi live (Netlify) | `<isi saat PAS−6: https://nama-situs.netlify.app>` |
+| Aplikasi live (Netlify) | https://ct-umkm-23120110022.netlify.app |
 | Video demo (maksimal 3 menit) | `<isi saat PAS−1: link YouTube unlisted atau Google Drive>` |
 | Timestamp video per FW | `<isi saat PAS−1: menit:detik saat setiap FW mulai tampil, misalnya FW1 0:10, FW2 0:45, FW3 1:30, Bonus 2:20>` |
 | Rilis PTS | tag `v-pts` di menu **Releases** repo ini |
