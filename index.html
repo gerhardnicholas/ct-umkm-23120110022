@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catatan</title>
-  <meta name="description" content="Aplikasi contoh starter: catatan yang tersimpan di browser, dengan ekspor dan impor JSON.">
+  <title>Stok Opname Kosmetik</title>
+  <meta name="description" content="Aplikasi stok opname toko kosmetik dan skincare: catat barang, harga modal, dan selisih stok.">
   <meta name="theme-color" content="#0f6657">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6657'/%3E%3Cpath d='M10 9h12M10 16h12M10 23h7' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
@@ -12,50 +12,110 @@
 <body>
   <a class="skip-link" href="#main">Langsung ke isi</a>
 
-  <!-- GANTI: nama aplikasi dan kalimat pendek tentang kasusmu -->
   <header class="app-header">
     <div class="wrap header-inner">
       <span class="app-mark" aria-hidden="true"></span>
       <div>
-        <h1 class="app-title">Catatan</h1>
-        <p class="app-lead">Aplikasi contoh. Data tersimpan di browser ini.</p>
+        <h1 class="app-title">Stok Opname Kosmetik</h1>
+        <p class="app-lead">Catat barang dan harga modal. Data tersimpan di browser ini.</p>
       </div>
     </div>
   </header>
 
   <main id="main" class="wrap layout">
-    <!-- FORMULIR: tambah dan ubah data -->
+    <!-- FW1: formulir data barang -->
     <section class="panel area-form" aria-labelledby="form-title">
-      <h2 id="form-title" class="panel-title">Tulis catatan</h2>
-      <form id="note-form" class="form" novalidate>
+      <h2 id="form-title" class="panel-title">Tambah barang</h2>
+      <form id="item-form" class="form" novalidate>
         <div class="field">
-          <label for="note-title">Judul</label>
-          <input id="note-title" name="title" type="text" maxlength="80" required
-                 autocomplete="off" aria-describedby="title-error">
-          <p id="title-error" class="field-error" hidden>Judul wajib diisi.</p>
+          <label for="item-kode">Kode barang</label>
+          <input id="item-kode" type="text" maxlength="20" autocomplete="off">
         </div>
         <div class="field">
-          <label for="note-body">Isi <span class="optional">(boleh kosong)</span></label>
-          <textarea id="note-body" name="body" rows="4" maxlength="500"></textarea>
+          <label for="item-nama">Nama barang</label>
+          <input id="item-nama" type="text" maxlength="80" autocomplete="off">
         </div>
+        <div class="field">
+          <label for="item-kategori">Kategori</label>
+          <select id="item-kategori">
+            <option>Bibir</option>
+            <option>Mata &amp; Alis</option>
+            <option>Wajah</option>
+            <option>Skincare</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="item-modal">Harga modal (Rp)</label>
+          <input id="item-modal" type="number" min="1" step="1" inputmode="numeric">
+        </div>
+        <p id="form-error" class="field-error" role="alert" hidden></p>
         <div class="form-actions">
-          <button id="submit-btn" class="btn btn-primary" type="submit">Simpan catatan</button>
+          <button id="submit-btn" class="btn btn-primary" type="submit">Simpan barang</button>
           <button id="cancel-btn" class="btn btn-secondary" type="button" hidden>Batal ubah</button>
         </div>
       </form>
     </section>
 
-    <!-- DAFTAR: hasil render dari state -->
     <section class="panel area-list" aria-labelledby="list-title">
       <div class="panel-head">
-        <h2 id="list-title" class="panel-title" tabindex="-1">Daftar catatan</h2>
-        <span id="note-count" class="count"></span>
+        <h2 id="list-title" class="panel-title" tabindex="-1">Daftar barang</h2>
+        <span id="item-count" class="count"></span>
       </div>
-      <ul id="note-list" class="note-list"></ul>
-      <p id="empty-state" class="empty" hidden>Belum ada catatan. Tulis yang pertama lewat formulir.</p>
+      <ul id="item-list" class="note-list"></ul>
+      <p id="empty-state" class="empty" hidden>Belum ada barang. Tambah yang pertama lewat formulir.</p>
     </section>
 
-    <!-- DATA: cadangan dan pemulihan -->
+    <!-- FW2: catat barang masuk dan keluar -->
+    <section class="panel" aria-labelledby="mutasi-title">
+      <h2 id="mutasi-title" class="panel-title">Catat masuk / keluar</h2>
+      <form id="mutasi-form" class="form" novalidate>
+        <div class="field">
+          <label for="mutasi-barang">Barang</label>
+          <select id="mutasi-barang"></select>
+        </div>
+        <div class="field">
+          <label for="mutasi-jenis">Jenis</label>
+          <select id="mutasi-jenis"><option>Masuk</option><option>Keluar</option></select>
+        </div>
+        <div class="field">
+          <label for="mutasi-jumlah">Jumlah</label>
+          <input id="mutasi-jumlah" type="number" min="1" step="1" inputmode="numeric">
+        </div>
+        <p id="mutasi-error" class="field-error" role="alert" hidden></p>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">Simpan mutasi</button></div>
+      </form>
+      <h3 class="note-title">Stok sistem saat ini</h3>
+      <ul id="stok-list" class="note-list"></ul>
+    </section>
+
+    <!-- FW3 dan FW4: stok opname dan selisih -->
+    <section class="panel" aria-labelledby="opname-title">
+      <h2 id="opname-title" class="panel-title">Stok opname</h2>
+      <form id="opname-form" class="form" novalidate>
+        <div class="field">
+          <label for="opname-tanggal">Tanggal opname</label>
+          <input id="opname-tanggal" type="date">
+        </div>
+        <div class="field">
+          <label for="opname-barang">Barang</label>
+          <select id="opname-barang"></select>
+        </div>
+        <div class="field">
+          <label for="opname-fisik">Jumlah hitung fisik</label>
+          <input id="opname-fisik" type="number" min="0" step="1" inputmode="numeric">
+        </div>
+        <p id="opname-error" class="field-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Simpan hitungan</button>
+          <button id="hitung-btn" class="btn btn-secondary" type="button">Hitung selisih tanggal ini</button>
+        </div>
+      </form>
+      <p id="selisih-error" class="field-error" role="alert" hidden></p>
+      <ul id="selisih-list" class="note-list"></ul>
+      <p id="selisih-total" class="panel-note"></p>
+    </section>
+
     <section class="panel area-data" aria-labelledby="data-title">
       <h2 id="data-title" class="panel-title">Cadangan data</h2>
       <p class="panel-note">Ekspor untuk menyimpan salinan. Impor mengganti semua data dengan isi file.</p>
@@ -69,12 +129,11 @@
   </main>
 
   <footer class="wrap app-footer">
-    <p>Starter proyek Computational Thinking. Ganti aplikasi contoh ini dengan aplikasi kasusmu.</p>
+    <p>Proyek Computational Thinking: Toko Kosmetik dan Skincare.</p>
   </footer>
 
   <p id="status" class="status" role="status" aria-live="polite"></p>
 
-  <!-- Urutan penting: storage.js dulu, baru app.js yang memakainya -->
   <script src="js/storage.js"></script>
   <script src="js/app.js"></script>
 </body>

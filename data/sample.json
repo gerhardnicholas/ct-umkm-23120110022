@@ -2,22 +2,10 @@
   "app": "kosmetik-23120110022",
   "version": 1,
   "data": {
-    "catatan": [
-      {
-        "id": "contoh-1",
-        "title": "Data tersimpan di browser",
-        "body": "Catatan ini disimpan di localStorage. Coba ubah atau hapus, lalu muat ulang halaman. Perubahannya tetap ada."
-      },
-      {
-        "id": "contoh-2",
-        "title": "Cadangkan dengan Ekspor JSON",
-        "body": "Tombol Ekspor JSON mengunduh semua data menjadi satu file. File itu bisa dimasukkan lagi lewat Impor JSON, misalnya di HP lain."
-      },
-      {
-        "id": "contoh-3",
-        "title": "Ganti aplikasi contoh ini",
-        "body": "Buka js/app.js. Bagian bertanda FITUR KAMU adalah tempat fitur wajib kasusmu dibangun."
-      }
+    "barang": [
+      { "id": "contoh-1", "kodeBarang": "BRG001", "namaBarang": "Lipstik Matte Merah", "kategori": "Bibir", "hargaModal": 25000 },
+      { "id": "contoh-2", "kodeBarang": "BRG002", "namaBarang": "Pensil Alis Cokelat", "kategori": "Mata & Alis", "hargaModal": 18000 },
+      { "id": "contoh-3", "kodeBarang": "BRG003", "namaBarang": "Facial Wash 100 ml", "kategori": "Skincare", "hargaModal": 40000 }
     ]
   }
 }
