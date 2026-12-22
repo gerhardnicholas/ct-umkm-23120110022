@@ -67,10 +67,10 @@ Salin Fitur Wajib dari bank kasus **apa adanya**: setiap butir yang dipisah koma
 
 Status: **Belum** · **Sedang dikerjakan** · **Selesai** (berjalan di link live) · **Teruji** (lulus kasus uji di `docs/05-testing.md`).
 
-- [ ] **FW1** Data barang dan harga modal · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW2** Catat masuk dan keluar · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW3** Stok opname dengan hitung fisik · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW4** Selisih per barang dalam unit dan rupiah · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [x] **FW1** Data barang dan harga modal · Status: `Teruji` · Kasus uji: `U01, U02`
+- [x] **FW2** Catat masuk dan keluar · Status: `Teruji` · Kasus uji: `U03, U04`
+- [x] **FW3** Stok opname dengan hitung fisik · Status: `Teruji` · Kasus uji: `U05`
+- [x] **FW4** Selisih per barang dalam unit dan rupiah · Status: `Teruji` · Kasus uji: `U06`
 - [ ] **Bonus** Saran jadwal opname per barang dari seberapa sering barang itu selisih · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
 
 Jumlah baris FW mengikuti jumlah butir di bank kasus; tambah atau hapus baris kalau jumlahnya bukan tiga. Tantangan Bonus opsional: menambah nilai PAS sampai 10 poin, dengan nilai akhir PAS maksimal 100. Bonus hanya dihitung kalau semua FW berjalan di link live. Centang kotak `[x]` hanya kalau status sudah **Teruji**, lalu ganti `(diisi PAS−2)` dengan kode kasus ujinya, misalnya `U01, U04`.
