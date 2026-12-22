@@ -65,23 +65,23 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | ID | Bagian blueprint | Rencana (PTS) | Realisasi (PAS) | Mengapa berubah | Bukti |
 |---|---|---|---|---|---|
-| G1 | `<isi: file dan bagian>` | `<isi>` | `<isi>` | `<isi: kejadian nyata>` | `<isi: commit, kasus uji, atau entri journal>` |
-| G2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| G3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| G1 | `03` 5.2, `OPNAME.kodeOpname` | Kode opname berupa nomor urut, contoh `OP001` | Kode dibentuk dari tanggal opname, contoh `OP-2026-12-22` | `04` FW3 mencari opname lewat `tanggalOpname` yang sama. Kalau kodenya dibentuk dari tanggal, opname yang sama langsung ketemu tanpa pencarian terpisah. | `js/app.js` fungsi `saveOpname`, uji U05 |
+| G2 | `03` 5.2, `MUTASI_STOK.kodeMutasi` dan `DETAIL_OPNAME.kodeDetail` | Dua atribut itu menjadi kunci (PK) yang diisi sendiri | Tidak disimpan. Kunci memakai `id` otomatis dari `db.create` | Penyimpanan template memberi `id` unik ke setiap data, jadi kode buatan sendiri tidak dibutuhkan FW2 dan FW3. | `js/app.js` fungsi `saveMutasi` dan `saveOpname`, uji U03 dan U05 |
+| G3 | `03` 5.2, `BARANG.kategori` | Teks bebas, contoh nilai `Kosmetik` | Pilihan tetap: Bibir, Mata & Alis, Wajah, Skincare, Lainnya | Pola P2 menunjukkan masalah stok paling sering di produk bibir serta mata dan alis. Pilihan tetap membuat dua kategori itu seragam, tidak tercampur penulisan lain. | `index.html` kolom Kategori, uji U01 |
 
 ### 5.2 Yang saya pelajari
 
-1. **`<isi: pilar>` (`<isi: G atau U>`):** `<isi>`
-2. **`<isi: pilar>` (`<isi: G atau U>`):** `<isi>`
+1. **Evaluation (U06):** uji tangan FW4 di `04` memberi hasil selisih -2 unit dan Rp -50.000. Hasil yang sama keluar di link live pada U06, jadi menjalankan algoritma dengan satu contoh sebelum menulis kode terbukti menolong.
+2. **Abstraction (G2):** atribut yang ada di model data belum tentu perlu disimpan. `kodeMutasi` dan `kodeDetail` tidak dipakai FW mana pun, karena `id` otomatis sudah cukup sebagai kunci.
 
 ### 5.3 Yang AI salah
 
 | Entri | Apa salahnya | Bagaimana saya tahu |
 |---|---|---|
-| `<isi: J..>` | `<isi>` | `<isi>` |
-| `<isi: J..>` | `<isi>` | `<isi>` |
+| J01 | AI menyatakan bagian 5.2 dan 5.3 sudah selesai, padahal di GitHub masih ada tulisan template `<isi>`. | Saya membuka `docs/03-pattern-abstraction.md` di GitHub dan menemukan tulisan `<isi>` yang tersisa. |
+| J03 | AI menyarankan adanya bagian 5.4. | Saya mencocokkan dengan bagian 1 "Yang harus ada" di `docs/03-pattern-abstraction.md`, yang hanya memuat 5.1, 5.2, dan 5.3. |
 
 ### 5.4 Kalau mengulang
 
-1. `<isi: hal yang khas kasusmu>`
-2. `<isi: hal yang khas kasusmu>`
+1. Menambahkan atribut tanggal pada `MUTASI_STOK`. Sekarang `hitungStokSistem` menjumlahkan semua mutasi tanpa melihat tanggal, jadi opname untuk tanggal bulan lalu memakai stok hari ini. Padahal N1 menyebut opname dilakukan sebulan sekali, dan N2 menyebut rekap barang keluar sering menyusul belakangan.
+2. Menanyakan ke N1 dan N3 soal varian (shade) produk. N3 pernah menemui varian habis padahal terlihat ada di rak (TA3), sedangkan model data saya hanya mencatat satu stok per barang, tanpa atribut varian.
