@@ -55,14 +55,15 @@ Cek minimum: 6 kasus uji; 3 kasus tepi (U02, U03, U04); FW1 diuji di U01 dan U06
 
 Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang diperiksa dosen. Jangan menghapus judul ini dan jangan menambah bagian baru sesudahnya.
 
-**Lingkungan uji:** link live `<isi>` · perangkat dan browser `<isi>` · versi commit `<isi>`
+**Lingkungan uji:** link live `https://ct-umkm-23120110022.netlify.app` · laptop Windows, Chrome · versi commit `cee27bf`
 
 | ID | Fitur | Langkah/Input | Hasil yang diharapkan | Hasil aktual | Lulus/Gagal | Tindak lanjut |
 |---|---|---|---|---|---|---|
-| U01 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| U02 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| U03 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| U04 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| U05 | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| U01 | FW1 | Isi kode `BRG004`, nama `Serum Vitamin C`, kategori Skincare, modal `30000`, klik Simpan barang. Muat ulang halaman (F5). | Barang muncul di daftar (Modal Rp 30.000) dan masih ada setelah dimuat ulang | Barang muncul dan masih ada setelah F5 | Lulus | |
+| U02 | FW1 (tepi) | Klik Simpan barang dengan semua kolom kosong | Galat "Kode dan nama barang wajib diisi"; tidak ada barang baru | Galat "Kode dan nama barang wajib diisi" muncul | Lulus | |
+| U03 | FW2 | Di Catat masuk / keluar: pilih BRG001, jenis Masuk, jumlah `10`, klik Simpan mutasi | Stok sistem BRG001 menjadi 10 | Stok sistem Lipstik Matte Merah menjadi 10 | Lulus | |
+| U04 | FW2 (tepi) | Pilih BRG001, jenis Keluar, jumlah `15`, klik Simpan mutasi | Galat "Stok sistem tidak cukup"; stok tetap 10 | Galat "Stok sistem tidak cukup" muncul | Lulus | |
+| U05 | FW3 (tepi) | Di Stok opname: tanggal bebas, BRG001, fisik `8`, Simpan hitungan. Ulangi dengan tanggal dan barang yang sama. | Pertama tersimpan; kedua galat "Barang sudah dihitung di opname ini" | Hitungan pertama tersimpan; kedua muncul galat "Barang sudah dihitung di opname ini" | Lulus | |
+| U06 | FW4 | Pakai tanggal yang sama dengan U05, klik Hitung selisih tanggal ini | BRG001: fisik 8, sistem 10, selisih -2 unit (Rp -50.000); total Rp -50.000 | Sama dengan yang diharapkan | Lulus | |
 
 Kolom Tindak lanjut boleh kosong hanya untuk kasus yang Lulus.
