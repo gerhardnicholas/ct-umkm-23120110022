@@ -202,4 +202,32 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 ### Fase PAS
 
-Entri setelah rilis `v-pts` ditulis di sini, dengan format yang sama.
+### J06: Membuat FW1 dari pseudocode
+
+- **Tanggal:** 21 Desember 2026
+- **Tujuan:** Membuat kode FW1 (data barang dan harga modal) dari pseudocode di docs/04-algorithm.md.
+- **Prompt:** (tool AI: Claude) "kan gua minta bantuin kerjain pas ngapa si"
+- **Ringkasan jawaban AI:** AI meminta isi index.html dan js/app.js, lalu menulis ulang keduanya untuk FW1: form barang, validasi kode, nama, dan harga modal, serta simpan atau perbarui berdasarkan kode barang.
+- **Penilaian saya:** benar
+- **Koreksi & alasan:** Tidak perlu koreksi. Saya menjalankan di Live Server dan di link live: U01 (barang tersimpan dan tetap ada setelah F5) dan U02 (galat saat form kosong) lulus. Hasilnya ada di docs/05-testing.md.
+- **Pilar CT:** Algorithm Design
+
+### J07: Kode FW2 sampai FW4 salah tempat
+
+- **Tanggal:** 21 Desember 2026
+- **Tujuan:** Menambah FW2 (catat masuk dan keluar), FW3 (stok opname), dan FW4 (selisih) ke aplikasi.
+- **Prompt:** (tool AI: Claude) "ini asli liaer gua kan cuman mau kerjain bagian pas"
+- **Ringkasan jawaban AI:** AI memberi blok tambahan yang harus disisipkan sendiri ke index.html dan ke js/app.js, tanpa menyatakan blok itu bukan file utuh.
+- **Penilaian saya:** kurang
+- **Koreksi & alasan:** Blok yang saya paste ke index.html membuat baris 1 berisi `<!-- FW2: ...` dan tidak ada `<!doctype html>`, sehingga halaman tidak utuh. Yang benar: index.html harus berupa satu file lengkap. Saya mengganti seluruh isinya dengan versi lengkap dari AI, lalu menjalankan Live Server: form barang, catat masuk dan keluar, serta stok opname tampil. Koreksi ada di index.html pada commit cee27bf.
+- **Pilar CT:** Evaluation
+
+### J08: Menulis hasil pengujian
+
+- **Tanggal:** 22 Desember 2026
+- **Tujuan:** Mengisi tabel kasus uji di docs/05-testing.md.
+- **Prompt:** (tool AI: Claude) "langsung isi dari lu aja"
+- **Ringkasan jawaban AI:** AI menolak mengisi kolom Hasil aktual dan meminta saya menjalankan U01 sampai U06 di link live, lalu menulis tabel dari hasil yang saya laporkan.
+- **Penilaian saya:** benar
+- **Koreksi & alasan:** Tidak perlu koreksi. Saya menjalankan keenam kasus di https://ct-umkm-23120110022.netlify.app. Semuanya lulus, termasuk U06 dengan selisih -2 unit (Rp -50.000). Hasilnya ada di docs/05-testing.md.
+- **Pilar CT:** Evaluation
