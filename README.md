@@ -204,11 +204,11 @@ Semua angka adalah **batas bawah** ("minimal"), kecuali durasi video dan ukuran 
 | | |
 |---|---|
 | Tool AI yang saya pakai | Claude |
-| Saya pakai untuk | Mengecek isian dan format dokumen, menyusun draf pohon masalah, pola, dan model data, serta memeriksa pseudocode |
+| Saya pakai untuk | Mengecek isian dan format dokumen, menyusun draf pohon masalah, pola, dan model data, memeriksa pseudocode, serta menulis kode aplikasi (FW1 sampai FW4) dan draf pengujian |
 | Tidak saya pakai untuk | Mengarang jawaban narasumber atau data wawancara |
-| Jumlah entri journal / kesalahan AI ditemukan | 5 entri / 3 kesalahan |
+| Jumlah entri journal / kesalahan AI ditemukan | 8 entri / 4 kesalahan |
 
-Pernyataan: Saya memahami isi repo ini dan bisa menjelaskan setiap bagiannya tanpa bantuan AI.`
+Pernyataan: Saya memahami isi repo ini dan bisa menjelaskan setiap bagiannya tanpa bantuan AI.
 
 ## 12. Privasi
 
