@@ -59,7 +59,7 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | ID | Fitur | Langkah/Input | Hasil yang diharapkan | Hasil aktual | Lulus/Gagal | Tindak lanjut |
 |---|---|---|---|---|---|---|
-| U01 | FW1 | Isi kode `BRG004`, nama `Serum Vitamin C`, kategori Skincare, modal `30000`, klik Simpan barang. Muat ulang halaman (F5). | Barang muncul di daftar (Modal Rp 30.000) dan masih ada setelah dimuat ulang | Barang muncul dan masih ada setelah F5 | Lulus | |
+| U01 | FW1 | Isi kode `BRG004`, nama `serum vitamin c`, kategori Wajah, modal `30000`, klik Simpan barang. Muat ulang halaman (Ctrl+R). | Barang muncul di daftar (Modal Rp 30.000) dan masih ada setelah dimuat ulang | Barang muncul dan masih ada setelah dimuat ulang | Lulus | ||
 | U02 | FW1 (tepi) | Klik Simpan barang dengan semua kolom kosong | Galat "Kode dan nama barang wajib diisi"; tidak ada barang baru | Galat "Kode dan nama barang wajib diisi" muncul | Lulus | |
 | U03 | FW2 | Di Catat masuk / keluar: pilih BRG001, jenis Masuk, jumlah `10`, klik Simpan mutasi | Stok sistem BRG001 menjadi 10 | Stok sistem Lipstik Matte Merah menjadi 10 | Lulus | |
 | U04 | FW2 (tepi) | Pilih BRG001, jenis Keluar, jumlah `15`, klik Simpan mutasi | Galat "Stok sistem tidak cukup"; stok tetap 10 | Galat "Stok sistem tidak cukup" muncul | Lulus | |
